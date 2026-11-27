@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Auth - Student Portal</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .auth-wrapper {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .auth-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.15);
+            padding: 28px;
+            border: 1px solid #7dd3fc;
+        }
+
+        .auth-card h2 {
+            margin: 0 0 18px 0;
+            color: #0369a1;
+            text-align: center;
+            font-size: 24px;
+        }
+
+        #login-mode-switch {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        #login-mode-switch button {
+            flex: 1;
+            padding: 9px 10px;
+            border: 1px solid #7dd3fc;
+            border-radius: 6px;
+            background-color: #f0f9ff;
+            color: #0369a1;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #login-mode-switch button:hover {
+            background-color: #e0f2fe;
+        }
+
+        #login-mode-switch button.active {
+            background-color: #0284c7;
+            color: #ffffff;
+            border-color: #0284c7;
+        }
+
+        .auth-card label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .auth-card input {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            border: 1px solid #93c5fd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .auth-card input:focus {
+            border-color: #0284c7;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        #send-otp-btn {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 14px;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #7dd3fc;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        #send-otp-btn:hover {
+            background-color: #bae6fd;
+        }
+
+        #submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #0284c7;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        #submit-btn:hover {
+            background-color: #0369a1;
+        }
+
+        #submit-btn:disabled,
+        #send-otp-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        #auth-message {
+            margin: 14px 0 6px 0;
+            min-height: 18px;
+            text-align: center;
+            font-size: 13px;
+            color: #0369a1;
+        }
+
+        .toggle-row {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 14px;
+            color: #475569;
+        }
+
+        #toggle-register {
+            color: #0284c7;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        #toggle-register:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <h2 id="auth-title">Teacher Login</h2>
+
+            <div id="login-mode-switch">
+                <button type="button" id="btn-mode-password" class="active">Password Login</button>
+                <button type="button" id="btn-mode-otp">Phone + OTP Login</button>
+            </div>
+
+            <form id="auth-form">
+                <div id="register-fields" style="display: none;">
+                    <div>
+                        <label for="reg-name">Teacher Full Name</label>
+                        <input type="text" id="reg-name" placeholder="Enter full name">
+                    </div>
+                    <div>
+                        <label for="reg-username">Username</label>
+                        <input type="text" id="reg-username" placeholder="Choose a username">
+                    </div>
+                    <div>
+                        <label for="reg-phone">Phone Number</label>
+                        <input type="text" id="reg-phone" placeholder="Enter 10-digit phone number">
+                    </div>
+                    <div>
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" placeholder="Create a password">
+                    </div>
+                </div>
+
+                <div id="login-fields">
+                    <div id="password-login-box">
+                        <div>
+                            <label for="login-identifier">Phone Number or Username</label>
+                            <input type="text" id="login-identifier" placeholder="Enter phone number or username">
+                        </div>
+                        <div>
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" placeholder="Enter password">
+                        </div>
+                    </div>
+
+                    <div id="otp-login-box" style="display: none;">
+                        <div>
+                            <label for="otp-phone">Registered Phone Number</label>
+                            <input type="text" id="otp-phone" placeholder="Enter registered phone number">
+                        </div>
+                        <button type="button" id="send-otp-btn">Send OTP</button>
+                        <div>
+                            <label for="otp-code">OTP</label>
+                            <input type="text" id="otp-code" maxlength="6" placeholder="Enter OTP">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="submit-btn">Login with Password</button>
+            </form>
+
+            <p id="auth-message"></p>
+
+            <div class="toggle-row">
+                <span id="toggle-text">Don't have an account?</span>
+                <a href="#" id="toggle-register">Register</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+(function () {
+    const BASE_URL = 'http://localhost:8080';
+
+    // Always start fresh on login.html so rerunning/reopening shows the login page
+    sessionStorage.removeItem('jwtToken');
+    sessionStorage.removeItem('teacherName');
+    localStorage.removeItem('jwtToken');
+    localStorage.removeItem('teacherName');
+
+    const form = document.getElementById('auth-form') || document.querySelector('form');
+    const titleEl = document.getElementById('auth-title') || document.querySelector('h2');
+    const msgEl = document.getElementById('auth-message') || document.getElementById('auth-status');
+
+    const btnPass = document.getElementById('btn-mode-password') || document.getElementById('tab-pass');
+    const btnOtp = document.getElementById('btn-mode-otp') || document.getElementById('tab-otp');
+    const toggleLink = document.getElementById('toggle-register') || document.getElementById('toggle-auth');
+    const toggleText = document.getElementById('toggle-text') || document.getElementById('toggle-msg');
+
+    const regSection = document.getElementById('register-fields') || document.getElementById('name-group')?.parentElement;
+    const passBox = document.getElementById('password-login-box') || document.getElementById('password-group');
+    const otpBox = document.getElementById('otp-login-box') || document.getElementById('otp-group');
+    const sendOtpBtn = document.getElementById('send-otp-btn');
+    const submitBtn = document.getElementById('submit-btn') || form?.querySelector('button[type="submit"]');
+
+    let isRegister = false;
+    let mode = 'password'; // 'password' or 'otp'
+
+    function setMsg(text, isError = false) {
+        if (!msgEl) return;
+        msgEl.textContent = text || '';
+        msgEl.style.color = isError ? '#dc2626' : '#0369a1';
+    }
+
+    function updateSections() {
+        setMsg('');
+
+        if (isRegister) {
+            if (titleEl) titleEl.textContent = 'Teacher Registration';
+            if (regSection) regSection.style.display = 'block';
+            if (passBox) passBox.style.display = 'none';
+            if (otpBox) otpBox.style.display = 'none';
+            if (sendOtpBtn) sendOtpBtn.style.display = 'none';
+            if (submitBtn) submitBtn.textContent = 'Register';
+            if (toggleText) toggleText.textContent = 'Already have an account?';
+            if (toggleLink) toggleLink.textContent = 'Login';
+            return;
+        }
+
+        if (titleEl) titleEl.textContent = 'Teacher Login';
+        if (regSection) regSection.style.display = 'none';
+        if (toggleText) toggleText.textContent = "Don't have an account?";
+        if (toggleLink) toggleLink.textContent = 'Register';
+
+        if (mode === 'password') {
+            btnPass?.classList.add('active');
+            btnOtp?.classList.remove('active');
+            if (passBox) passBox.style.display = 'block';
+            if (otpBox) otpBox.style.display = 'none';
+            if (sendOtpBtn) sendOtpBtn.style.display = 'none';
+            if (submitBtn) submitBtn.textContent = 'Login with Password';
+        } else {
+            btnOtp?.classList.add('active');
+            btnPass?.classList.remove('active');
+            if (passBox) passBox.style.display = 'none';
+            if (otpBox) otpBox.style.display = 'block';
+            if (sendOtpBtn) sendOtpBtn.style.display = 'inline-block';
+            if (submitBtn) submitBtn.textContent = 'Verify OTP & Login';
+        }
+    }
+
+    function completeLogin(rawText, fallbackName) {
+        let token = null;
+        let teacherName = fallbackName || 'Teacher';
+
+        try {
+            const parsed = JSON.parse(rawText);
+            if (typeof parsed === 'string') {
+                token = parsed;
+            } else if (parsed && typeof parsed === 'object') {
+                token = parsed.token || parsed.accessToken || parsed.jwt || parsed.jwtToken || null;
+                teacherName = parsed.name || parsed.username || teacherName;
+            }
+        } catch (_) {
+            token = rawText;
+        }
+
+        token = token ? String(token).replace(/^Bearer\s+/i, '').trim() : '';
+        if (!token) {
+            setMsg('Login succeeded, but no token was returned.', true);
+            return;
+        }
+
+        sessionStorage.setItem('jwtToken', token);
+        sessionStorage.setItem('teacherName', String(teacherName).trim() || 'Teacher');
+        window.location.href = 'index.html';
+    }
+
+    btnPass?.addEventListener('click', () => {
+        mode = 'password';
+        updateSections();
+    });
+
+    btnOtp?.addEventListener('click', () => {
+        mode = 'otp';
+        updateSections();
+    });
+
+    toggleLink?.addEventListener('click', (e) => {
+        e.preventDefault();
+        isRegister = !isRegister;
+        updateSections();
+    });
+
+    sendOtpBtn?.addEventListener('click', async () => {
+        const phoneInput = document.getElementById('otp-phone') || document.getElementById('phone');
+        const phone = (phoneInput?.value || '').trim();
+        if (!phone) {
+            setMsg('Please enter your phone number.', true);
+            return;
+        }
+
+        sendOtpBtn.disabled = true;
+        try {
+            const res = await fetch(`${BASE_URL}/api/auth/send-otp`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ phone })
+            });
+            const text = await res.text();
+            setMsg(text || (res.ok ? 'OTP sent.' : 'Failed to send OTP.'), !res.ok);
+        } catch {
+            setMsg('Cannot reach backend server.', true);
+        } finally {
+            sendOtpBtn.disabled = false;
+        }
+    });
+
+    form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        setMsg('');
+
+        if (isRegister) {
+            const name = (document.getElementById('reg-name')?.value || document.getElementById('name')?.value || '').trim();
+            const username = (document.getElementById('reg-username')?.value || document.getElementById('username')?.value || '').trim();
+            const phone = (document.getElementById('reg-phone')?.value || document.getElementById('phone')?.value || '').trim();
+            const password = document.getElementById('reg-password')?.value || document.getElementById('password')?.value || '';
+
+            try {
+                const res = await fetch(`${BASE_URL}/api/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, username, phone, password })
+                });
+                const txt = await res.text();
+                if (!res.ok) {
+                    setMsg(txt || 'Registration failed.', true);
+                    return;
+                }
+                isRegister = false;
+                mode = 'password';
+                updateSections();
+                setMsg('Registered! Now login with Password or Phone + OTP.');
+            } catch {
+                setMsg('Cannot reach backend server.', true);
+            }
+            return;
+        }
+
+        if (mode === 'password') {
+            const identifier = (document.getElementById('login-identifier')?.value || document.getElementById('phone')?.value || '').trim();
+            const password = document.getElementById('login-password')?.value || document.getElementById('password')?.value || '';
+
+            try {
+                const res = await fetch(`${BASE_URL}/api/auth/login-pass`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ identifier, password })
+                });
+                const rawText = await res.text();
+                if (!res.ok) {
+                    setMsg(rawText || 'Invalid login details.', true);
+                    return;
+                }
+                completeLogin(rawText, identifier);
+            } catch {
+                setMsg('Cannot reach backend server.', true);
+            }
+        } else {
+            const phone = (document.getElementById('otp-phone')?.value || document.getElementById('phone')?.value || '').trim();
+            const otp = (document.getElementById('otp-code')?.value || document.getElementById('otp')?.value || '').trim();
+
+            try {
+                const res = await fetch(`${BASE_URL}/api/auth/verify-otp`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone, otp })
+                });
+                const rawText = await res.text();
+                if (!res.ok) {
+                    setMsg(rawText || 'Invalid or expired OTP.', true);
+                    return;
+                }
+                completeLogin(rawText, phone);
+            } catch {
+                setMsg('Cannot reach backend server.', true);
+            }
+        }
+    });
+
+    updateSections();
+})();
+</script>
+</body>
+</html>

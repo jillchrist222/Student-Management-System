@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header>
+  <h1>Student Management Portal</h1>
+  <div style="display: flex; align-items: center; gap: 12px;">
+    <span id="teacher-name-display"></span>
+    <button type="button" onclick="window.logout()" class="btn-logout">Logout</button>
+  </div>
+</header>
+  
+
+  <div class="container">
+
+    <!-- Controls (Search + Filters) -->
+    <div class="controls-bar">
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="search-name">Search Student Name</label>
+        <input type="text" id="search-name" placeholder="Type student name to search..." oninput="window.filterBySearch()">
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="filter-class">Class</label>
+        <select id="filter-class" onchange="window.loadStudents()">
+          <option value="">All Classes (1 - 10)</option>
+          <option value="1">Class 1</option>
+          <option value="2">Class 2</option>
+          <option value="3">Class 3</option>
+          <option value="4">Class 4</option>
+          <option value="5">Class 5</option>
+          <option value="6">Class 6</option>
+          <option value="7">Class 7</option>
+          <option value="8">Class 8</option>
+          <option value="9">Class 9</option>
+          <option value="10">Class 10</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="filter-section">Section</label>
+        <select id="filter-section" onchange="window.loadStudents()">
+          <option value="">All Sections</option>
+          <option value="A">Section A</option>
+          <option value="B">Section B</option>
+          <option value="C">Section C</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Add Student Card -->
+    <div class="card">
+      <h3>Add New Student Record</h3>
+      <form id="add-student-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+        <input type="text" id="std-name" placeholder="Student Full Name" required>
+        <select id="std-class" required>
+          <option value="">Select Class</option>
+          <option value="1">Class 1</option>
+          <option value="2">Class 2</option>
+          <option value="3">Class 3</option>
+          <option value="4">Class 4</option>
+          <option value="5">Class 5</option>
+          <option value="6">Class 6</option>
+          <option value="7">Class 7</option>
+          <option value="8">Class 8</option>
+          <option value="9">Class 9</option>
+          <option value="10">Class 10</option>
+        </select>
+        <select id="std-section" required>
+          <option value="">Select Section</option>
+          <option value="A">Section A</option>
+          <option value="B">Section B</option>
+          <option value="C">Section C</option>
+        </select>
+        <input type="tel" id="std-mobile" placeholder="Parent Mobile Number" pattern="[0-9]{10}" required>
+        <button type="submit" class="btn-primary">Save Student</button>
+      </form>
+    </div>
+
+    <!-- Student Table Card -->
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Class</th>
+            <th>Section</th>
+            <th>Parent Mobile</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="student-list"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Edit Student Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit Student Details</h3>
+        <button type="button" class="close-btn" onclick="window.closeEditModal()">&times;</button>
+      </div>
+      <form id="edit-student-form">
+        <input type="hidden" id="edit-id">
+        <div class="form-group">
+          <label for="edit-name">Student Full Name</label>
+          <input type="text" id="edit-name" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-class">Class</label>
+          <select id="edit-class" required>
+            <option value="1">Class 1</option>
+            <option value="2">Class 2</option>
+            <option value="3">Class 3</option>
+            <option value="4">Class 4</option>
+            <option value="5">Class 5</option>
+            <option value="6">Class 6</option>
+            <option value="7">Class 7</option>
+            <option value="8">Class 8</option>
+            <option value="9">Class 9</option>
+            <option value="10">Class 10</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="edit-section">Section</label>
+          <select id="edit-section" required>
+            <option value="A">Section A</option>
+            <option value="B">Section B</option>
+            <option value="C">Section C</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="edit-mobile">Parent Mobile</label>
+          <input type="tel" id="edit-mobile" pattern="[0-9]{10}" required>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <button type="submit" class="btn-primary">Update Record</button>
+          <button type="button" onclick="window.closeEditModal()" style="background: #64748b; color: white;">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>
