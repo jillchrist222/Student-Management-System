@@ -224,7 +224,7 @@ function initLoginPage() {
       }
     } catch (err) {
       console.error('Send OTP error:', err);
-      setStatus('Cannot connect to Spring Boot backend at http://localhost:8080', true);
+      setStatus('Cannot reach backend server. Please try again.', true);
     } finally {
       sendOtpBtn.disabled = false;
     }
@@ -285,7 +285,7 @@ function initLoginPage() {
         }
       } catch (err) {
         console.error('Register error:', err);
-        alert('Cannot connect to Spring Boot backend at http://localhost:8080');
+        alert('Cannot reach backend server. Please try again.');
       }
       return;
     }
@@ -314,7 +314,7 @@ function initLoginPage() {
         }
       } catch (err) {
         console.error('Password login error:', err);
-        setStatus('Cannot connect to Spring Boot backend at http://localhost:8080', true);
+        setStatus('Cannot reach backend server. Please try again.', true);
       }
       return;
     }
@@ -341,7 +341,7 @@ function initLoginPage() {
       }
     } catch (err) {
       console.error('Verify OTP error:', err);
-      setStatus('Cannot connect to Spring Boot backend at http://localhost:8080', true);
+      setStatus('Cannot reach backend server. Please try again.', true);
     }
   });
 }
@@ -569,7 +569,7 @@ function initDashboardPage() {
         }
       } catch (err) {
         console.error('Add error:', err);
-        alert('Cannot connect to backend server at http://localhost:8080');
+        alert('Cannot reach backend server. Please try again.');
       }
     });
   }
